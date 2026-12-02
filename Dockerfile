@@ -1,2 +1,2 @@
-FROM alpine:latest
-CMD ["sh", "-c", "echo 'Hello from Docker container!' && echo 'All tests passed OK'"]
+FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html
