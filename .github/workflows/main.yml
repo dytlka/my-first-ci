@@ -22,7 +22,10 @@ jobs:
       - name: Build and run Docker container
         run: |
           docker build -t my-first-app .
-          docker run --rm my-first-app
+          docker run -d -p 8080:80 --name test-container my-first-app
+          docker ps
+          curl -I http://localhost:8080
+          docker stop test-container
 
   tests:
     runs-on: ubuntu-latest
